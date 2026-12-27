@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import MovieList from "./components/MovieList.jsx";
@@ -7,11 +8,27 @@ import { movies } from "./data/movies.js";
 
 function App() {
   const [onlyAvailable, setOnlyAvailable] = useState(false);
+  const [query, setQuery] = useState("");
+  const [genre, setGenre] = useState("all");
 
-  const topRated = movies.find(movie => movie.rating >= 8.7);
-  const shownMovies = onlyAvailable
-    ? movies.filter(movie => movie.available)
-    : movies;
+
+  const topRated = movies.filter(movie => movie.rating >= 8.7);
+
+  const text = query.trim().toLowerCase();
+
+  let shownMovies = movies;
+  if (onlyAvailable) {
+    shownMovies = shownMovies.filter(movie => movie.available);
+  }
+  if (genre !== "all") {
+    shownMovies = shownMovies.filter(movie => movie.genre === genre);
+  }
+  if (text !== "") {
+    shownMovies = shownMovies.filter(movie =>
+      movie.title.toLowerCase().includes(text)
+    );
+  }
+
 
   function toggleAvailable() {
     setOnlyAvailable(!onlyAvailable);
@@ -29,10 +46,13 @@ function App() {
         <MovieList title="הכי מדורגים" movies={topRated} />
 
         <div className="toolbar">
-          <SearchBar />
+          <SearchBar query={query} onQueryChange={setQuery} />
           <button
             className={onlyAvailable ? "btn btn--active" : "btn"}
-            onclick={toggleAvailable}
+            onClick={toggleAvailable}
+            genre={genre}
+            onGenreChange={setGenre}genre={genre}
+            onGenreChange={setGenre}
           >
             רק זמינים לצפייה
           </button>

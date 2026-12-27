@@ -1,5 +1,6 @@
 import "./ActorCard.css";
 
+
 function ActorCard({ name, birthYear, country, popularity, oscars, photo }) {
   return (
     <article className="actor-card">
@@ -9,6 +10,8 @@ function ActorCard({ name, birthYear, country, popularity, oscars, photo }) {
         <p className="actor-card__meta">
           {country} · נולד/ה ב־{birthYear}
         </p>
+        
+
         <div className="actor-card__footer">
           <span className="actor-card__popularity">פופולריות {popularity}</span>
           {oscars ? <span className="actor-card__oscar">🏆 {oscars}</span>:""}
